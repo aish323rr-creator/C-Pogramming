@@ -1,0 +1,5 @@
+Enter a Number-- 125
+Number 125 is three digit number
+
+
+Do you want to continue this code, Press 1 else any key..

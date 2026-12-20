@@ -1,0 +1,18 @@
+Searching Module ... 
+
+1. Linear Search
+2. Binary Search
+3. Exit
+
+-------------------- screen cleared --------------------
+
+Linear Search Module...
+
+Array Elements are -- 
+
+44 55 33 22 45 8 2 23 1 4 
+
+Enter Data to Find an Array -- 23
+Data Found ... 23
+
+Do you wish to continue? Press 1, else any other key..

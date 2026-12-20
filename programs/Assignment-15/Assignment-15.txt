@@ -1,0 +1,41 @@
+1.Selection Sort..
+2.Bubble Sort..
+3.Exit
+Enter 10 elements:
+64
+25
+12
+22
+11
+90
+7
+45
+3
+18
+Array Elements
+64 25 12 22 11 90 7 45 3 18 
+ Sorted Array
+3 7 11 12 18 22 25 45 64 90 
+Do you wish to continue? Press 1, else any other key..
+
+-------------------- screen cleared --------------------
+
+1.Selection Sort..
+2.Bubble Sort..
+3.Exit
+Enter 10 elements:
+9
+4
+31
+17
+2
+50
+8
+26
+1
+14
+Array Elements
+9 4 31 17 2 50 8 26 1 14 
+Sorted Array
+1 2 4 8 9 14 17 26 31 50 
+Do you wish to continue? Press 1, else any other key..

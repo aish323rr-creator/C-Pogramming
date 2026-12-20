@@ -1,0 +1,353 @@
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Theme ---------- */
+:root {
+    --primary: #38BDF8;
+    --primary-dark: #0284C7;
+    --primary-light: #7DD3FC;
+    --bg-main: #0F172A;
+    --bg-secondary: #1E293B;
+    --bg-card: #334155;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border: #334155;
+    --shadow: rgba(0, 0, 0, 0.25);
+    --editor-bg: #111827;
+    --editor-text: #E2E8F0;
+    --output-bg: #020617;
+    --radius: 8px;
+    --transition: all 0.2s ease;
+
+    --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-code: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, 'Courier New', monospace;
+}
+
+/* ---------- Base ---------- */
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ---------- Page layout ----------
+   The page is one column: header, main (fills the rest), footer.
+   Only the two panels inside "main" scroll, never the whole page,
+   so there is no double scrolling and nothing hides behind the footer. */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg-main);
+}
+
+.header {
+    flex: none;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    text-align: center;
+    padding: 16px 20px;
+}
+
+.header h1 {
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.header p {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.main {
+    flex: 1;
+    min-height: 0;          /* lets the panels scroll instead of stretching the page */
+    display: flex;
+}
+
+.footer {
+    flex: none;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.8125rem;
+    padding: 10px 20px;
+}
+
+/* ---------- Scrollbars (visible but slim) ---------- */
+.left-panel,
+.right-panel,
+pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-card) transparent;
+}
+
+.left-panel::-webkit-scrollbar,
+.right-panel::-webkit-scrollbar,
+pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.left-panel::-webkit-scrollbar-thumb,
+.right-panel::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb {
+    background: var(--bg-card);
+    border-radius: 8px;
+}
+
+.left-panel::-webkit-scrollbar-thumb:hover,
+.right-panel::-webkit-scrollbar-thumb:hover,
+pre::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ---------- Left panel: program list ---------- */
+.main .left-panel {
+    width: 270px;
+    flex: none;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 20px 16px;
+    overflow-y: auto;
+}
+
+.main .left-panel h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 6px;
+}
+
+.main .left-panel ul {
+    list-style: none;
+    padding-top: 12px;
+}
+
+.main .left-panel ul li {
+    margin-bottom: 4px;
+    border-radius: var(--radius);
+    background-color: transparent;
+    transition: var(--transition);
+}
+
+.main .left-panel ul li a {
+    display: block;
+    padding: 9px 12px;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius);
+}
+
+.main .left-panel ul li:hover {
+    background-color: var(--bg-card);
+}
+
+.main .left-panel ul li:hover a {
+    color: var(--text-primary);
+}
+
+.main .left-panel ul li.active {
+    background-color: var(--primary);
+}
+
+.main .left-panel ul li.active a {
+    color: var(--bg-main);        /* dark text on the light blue = readable */
+    font-weight: 600;
+}
+
+.main .left-panel ul li a:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+/* ---------- Right panel: code + output ---------- */
+.main .right-panel {
+    flex: 1;
+    min-width: 0;                 /* stops long code lines from widening the page */
+    background-color: var(--editor-bg);
+    color: var(--editor-text);
+    padding: 28px clamp(16px, 4vw, 48px) 40px;
+    overflow-y: auto;
+}
+
+.viewer {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.placeholder {
+    max-width: 960px;
+    margin: 12vh auto 0;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.placeholder h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.program-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.viewer h2 {
+    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.block {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.block-head .note {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+pre {
+    font-family: var(--font-code);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    tab-size: 4;
+    white-space: pre;             /* keep the code layout exactly as written */
+    overflow-x: auto;             /* long lines scroll inside the box */
+    padding: 16px;
+}
+
+#code {
+    background-color: var(--editor-bg);
+    color: var(--editor-text);
+}
+
+#output {
+    background-color: var(--output-bg);
+    color: #86EFAC;               /* soft terminal green */
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    /* On small screens the whole page scrolls normally. */
+    html, body {
+        height: auto;
+    }
+
+    .container {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .main {
+        flex-direction: column;
+        flex: 1 0 auto;
+        min-height: auto;
+    }
+
+    /* Program list becomes a sticky, swipeable row of buttons */
+    .main .left-panel {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        padding: 10px 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main .left-panel h2 {
+        display: none;
+    }
+
+    .main .left-panel ul {
+        display: flex;
+        gap: 6px;
+        padding-top: 0;
+        white-space: nowrap;
+    }
+
+    .main .left-panel ul li {
+        flex: none;
+        margin-bottom: 0;
+        background-color: var(--bg-card);
+    }
+
+    .main .left-panel ul li a {
+        padding: 8px 14px;
+    }
+
+    .main .right-panel {
+        overflow: visible;
+        padding: 20px 14px 32px;
+    }
+
+    .placeholder {
+        margin-top: 6vh;
+    }
+
+    pre {
+        font-size: 0.8125rem;
+        padding: 12px;
+    }
+
+    .block-head .note {
+        display: none;
+    }
+}

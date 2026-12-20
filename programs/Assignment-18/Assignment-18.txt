@@ -1,0 +1,6 @@
+Enter a String --DOG
+
+
+Series of String is -- 
+
+D DO DOG O OG G

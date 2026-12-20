@@ -1,0 +1,4 @@
+Palindrome Number Checker -- 
+
+Enter a Number -- 12321
+Number 12321 is a Palindrome Number
